@@ -1,0 +1,75 @@
+AUTOMATED TESTS
+
+test_case_punctuation_and_spacing_are_ignored (test_chatbot.InputHandling.test_case_punctuation_and_spacing_are_ignored) ... ok
+test_help (test_chatbot.InputHandling.test_help) ... ok
+test_possessive_company_name (test_chatbot.InputHandling.test_possessive_company_name) ... ok
+test_query_number (test_chatbot.InputHandling.test_query_number) ... ok
+test_two_companies (test_chatbot.InputHandling.test_two_companies) ... ok
+test_unsupported_input_gets_fallback (test_chatbot.InputHandling.test_unsupported_input_gets_fallback) ... ok
+test_cash_flow_increase (test_chatbot.PredefinedQueries.test_cash_flow_increase) ... ok
+test_every_query_answers_all_companies (test_chatbot.PredefinedQueries.test_every_query_answers_all_companies) ... ok
+test_net_income (test_chatbot.PredefinedQueries.test_net_income) ... ok
+test_net_income_decrease (test_chatbot.PredefinedQueries.test_net_income_decrease) ... ok
+test_net_margin (test_chatbot.PredefinedQueries.test_net_margin) ... ok
+test_total_revenue (test_chatbot.PredefinedQueries.test_total_revenue) ... ok
+test_ask (test_chatbot.WebApp.test_ask) ... ok
+test_bad_request (test_chatbot.WebApp.test_bad_request) ... ok
+test_page_and_logo_load (test_chatbot.WebApp.test_page_and_logo_load) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.217s
+
+OK
+
+SAMPLE CONVERSATION
+
+You: help
+Bot: Ask one of these questions, or type its number:
+  1. What is the total revenue?
+  2. What is the net income?
+  3. How has net income changed over the last year?
+  4. What is the net profit margin?
+  5. How has operating cash flow changed over the last year?
+Add a company to narrow the answer, e.g. 'What is the total revenue for Apple?'
+Companies covered: Microsoft, Tesla, Apple.
+
+You: What is the total revenue?
+Bot: Microsoft: total revenue was $281,724 million (FY2025, ended 2025-06-30).
+Tesla: total revenue was $94,827 million (FY2025, ended 2025-12-31).
+Apple: total revenue was $416,161 million (FY2025, ended 2025-09-27).
+
+You: What is the net income?
+Bot: Microsoft: net income was $101,832 million (FY2025, ended 2025-06-30).
+Tesla: net income was $3,794 million (FY2025, ended 2025-12-31).
+Apple: net income was $112,010 million (FY2025, ended 2025-09-27).
+
+You: How has net income changed over the last year?
+Bot: Microsoft: net income increased by $13,696 million (+15.5%), from $88,136 million in FY2024 to $101,832 million in FY2025.
+Tesla: net income decreased by $3,297 million (-46.5%), from $7,091 million in FY2024 to $3,794 million in FY2025.
+Apple: net income increased by $18,274 million (+19.5%), from $93,736 million in FY2024 to $112,010 million in FY2025.
+
+You: What is the net profit margin?
+Bot: Microsoft: net profit margin was 36.1% (FY2025, ended 2025-06-30), compared with 36.0% in FY2024.
+Tesla: net profit margin was 4.0% (FY2025, ended 2025-12-31), compared with 7.3% in FY2024.
+Apple: net profit margin was 26.9% (FY2025, ended 2025-09-27), compared with 24.0% in FY2024.
+
+You: How has operating cash flow changed over the last year?
+Bot: Microsoft: operating cash flow increased by $17,614 million (+14.9%), from $118,548 million in FY2024 to $136,162 million in FY2025.
+Tesla: operating cash flow decreased by $176 million (-1.2%), from $14,923 million in FY2024 to $14,747 million in FY2025.
+Apple: operating cash flow decreased by $6,772 million (-5.7%), from $118,254 million in FY2024 to $111,482 million in FY2025.
+
+You: What is Apple's total revenue?
+Bot: Apple: total revenue was $416,161 million (FY2025, ended 2025-09-27).
+
+You: 3 Tesla
+Bot: Tesla: net income decreased by $3,297 million (-46.5%), from $7,091 million in FY2024 to $3,794 million in FY2025.
+
+You: What is the net income for Microsoft and Apple?
+Bot: Microsoft: net income was $101,832 million (FY2025, ended 2025-06-30).
+Apple: net income was $112,010 million (FY2025, ended 2025-09-27).
+
+You: What is the stock price?
+Bot: Sorry, I can only provide information on predefined queries. Type 'help' to see them.
+
+You: What was the total revenue in 2023?
+Bot: Sorry, I can only provide information on predefined queries. Type 'help' to see them.

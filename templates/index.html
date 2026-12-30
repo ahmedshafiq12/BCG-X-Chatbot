@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Chatbot</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    header img { height: 2.5rem; }
+    h1 { font-size: 1.4rem; }
+    #log { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; height: 22rem; overflow-y: auto; }
+    .msg { white-space: pre-wrap; margin: 0 0 .75rem; padding: .5rem .75rem; border-radius: 8px; }
+    .user { background: #e3f3ec; margin-left: 4rem; }
+    .bot { background: #f2f2f2; margin-right: 2rem; }
+    form { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+    input { flex: 1; min-width: 12rem; }
+    input, select, button { font: inherit; padding: .5rem; }
+    .queries { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+    .queries button { font-size: .85rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header><img src="{{ url_for('logo') }}" alt="BCG X"></header>
+  <h1>Financial Chatbot</h1>
+  <p>Microsoft, Tesla and Apple, from their 10-K filings (FY2023&ndash;FY2025).</p>
+
+  <div id="log" aria-live="polite">
+    <div class="msg bot">Pick a question below, or type one. Type "help" to see the list.</div>
+  </div>
+
+  <div class="queries">
+    {% for query in queries %}
+    <button type="button" data-query="{{ query }}">{{ query }}</button>
+    {% endfor %}
+  </div>
+
+  <form id="chat">
+    <select id="company" aria-label="Company for the question buttons">
+      <option value="">All companies</option>
+      {% for company in companies %}
+      <option>{{ company }}</option>
+      {% endfor %}
+    </select>
+    <input id="query" autocomplete="off" placeholder="Type a question" aria-label="Question">
+    <button>Send</button>
+  </form>
+
+  <script>
+    const log = document.getElementById("log");
+    const input = document.getElementById("query");
+    const company = document.getElementById("company");
+
+    function show(text, who) {
+      const div = document.createElement("div");
+      div.className = "msg " + who;
+      div.textContent = text;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    async function ask(query) {
+      show(query, "user");
+      try {
+        const response = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query })
+        });
+        const result = await response.json();
+        show(result.answer ?? result.error, "bot");
+      } catch {
+        show("Could not reach the chatbot. Is app.py still running?", "bot");
+      }
+    }
+
+    document.getElementById("chat").addEventListener("submit", event => {
+      event.preventDefault();
+      const query = input.value.trim();
+      input.value = "";
+      if (query) ask(query);
+    });
+
+    document.querySelectorAll("[data-query]").forEach(button => {
+      button.addEventListener("click", () => {
+        const query = button.dataset.query;
+        ask(company.value ? query.replace("?", " for " + company.value + "?") : query);
+      });
+    });
+  </script>
+</body>
+</html>
